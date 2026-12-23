@@ -1583,23 +1583,19 @@
   }
 
 </style>
-  <!-- Monetag Dual-Branch Ad SDK Loader (Web: 12496221 / Telegram: 12461359) -->
+  <!-- Monetag Ad Setup (Web Direct Link: https://uplcm.com/4/12502902 / Telegram SDK: 12461359) -->
   <script>
-    (function loadMonetagSdk() {
+    window.MONETAG_DIRECT_LINK = "https://uplcm.com/4/12502902";
+    (function loadMonetagTelegramSdk() {
       try {
         if (location.protocol === "file:" || location.protocol === "about:" || location.protocol === "blob:") return;
         const isTg = !!(window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData);
+        if (!isTg) return;
         const s = document.createElement("script");
         s.async = true;
-        if (isTg) {
-          s.src = "https://libtl.com/sdk.js";
-          s.setAttribute("data-zone", "12461359");
-          s.setAttribute("data-sdk", "show_12461359");
-        } else {
-          s.src = "https://uplcm.com/4/12496221";
-          s.setAttribute("data-zone", "12496221");
-          s.setAttribute("data-sdk", "show_12496221");
-        }
+        s.src = "https://libtl.com/sdk.js";
+        s.setAttribute("data-zone", "12461359");
+        s.setAttribute("data-sdk", "show_12461359");
         s.onerror = function () {};
         document.head.appendChild(s);
       } catch (e) {}
@@ -3339,21 +3335,15 @@
         });
         return;
       }
-      if (typeof window.show_12496221 === "function") {
-        Promise.resolve(window.show_12496221()).then(() => {
-          onReward();
-          showToast(tr().adDone);
-        }).catch(() => {
-          showToast(adFailMsg[state.lang] || adFailMsg.ko);
-        });
-        return;
+      const directUrl = window.MONETAG_DIRECT_LINK || "https://uplcm.com/4/12502902";
+      if (location.protocol !== "file:" && location.protocol !== "about:" && location.protocol !== "blob:") {
+        window.open(directUrl, "_blank", "noopener,noreferrer");
       }
     } catch (e) {}
-    // Fallback for offline/preview so the reward flow remains testable
     setTimeout(() => {
       onReward();
       showToast(tr().adDone);
-    }, 450);
+    }, 600);
   }
 
   // Story Unlocking

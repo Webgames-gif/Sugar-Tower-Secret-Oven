@@ -29,5 +29,5 @@
 
 ## 업로드 & 수익화 체크
 - **메인 파일:** `index.html` (모든 수채화 WebP 에셋 24종 인라인 포함, 약 2.0MB)
-- **광고 SDK:** Monetag 이중 분기 내장 (Web `12496221` / Telegram `12461359`, 실제 광고 미완료 시 무료 보상 차단 적용)
+- **광고 SDK:** Monetag 이중 분기 내장 (Web Direct Link `https://uplcm.com/4/12502902` / Telegram SDK `12461359`)
 - **저장 방식:** 브라우저 `localStorage` 자동 저장 (`sugar_tower_secret_oven_v2`)
